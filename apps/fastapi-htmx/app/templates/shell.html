@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% from "macros.html" import avatar %}
+{% block body %}
+<body hx-ext="sse,morph">
+<a class="visually-hidden-focusable skip-link" href="#main">Skip to content</a>
+<div id="app" class="app" sse-connect="/events">
+  <aside class="sidebar offcanvas-md offcanvas-start" id="sidebar" tabindex="-1" aria-label="Sidebar">
+    <div class="sidebar-brand">
+      <span class="brand-mark" aria-hidden="true"><i class="bi bi-life-preserver"></i></span>
+      <span class="brand-name">Helpdesk</span>
+      <button type="button" class="btn-close d-md-none ms-auto" data-bs-dismiss="offcanvas"
+              data-bs-target="#sidebar" aria-label="Close menu"></button>
+    </div>
+    {% include "partials/nav.html" %}
+    <div class="sidebar-foot">
+      <span class="live-dot" aria-hidden="true"></span> Live updates on
+    </div>
+  </aside>
+
+  <div class="main-col">
+    <header class="topbar">
+      <button type="button" class="btn btn-icon d-md-none" data-bs-toggle="offcanvas" data-bs-target="#sidebar"
+              aria-controls="sidebar" aria-label="Menu"><i class="bi bi-list" aria-hidden="true"></i></button>
+      <form class="search" role="search" action="/tickets" method="get" {% block search_form_attrs %}{% endblock %}>
+        <label class="visually-hidden" for="search">Search</label>
+        <i class="bi bi-search search-icon" aria-hidden="true"></i>
+        <input id="search" class="form-control" type="search" name="q" value="{{ q }}" autocomplete="off"
+               placeholder="Search tickets or customers" {% block search_attrs %}{% endblock %}>
+        <kbd class="search-kbd" aria-hidden="true">Ctrl K</kbd>
+      </form>
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-primary btn-new" data-bs-toggle="modal" data-bs-target="#new-ticket">
+          <i class="bi bi-plus-lg" aria-hidden="true"></i><span class="label">New ticket</span>
+        </button>
+        <div class="dropdown">
+          <button type="button" class="btn btn-icon" data-bs-toggle="dropdown" aria-expanded="false"
+                  aria-label="Theme" title="Theme">
+            <i class="bi bi-circle-half" aria-hidden="true"></i>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end" role="menu" aria-label="Theme">
+            {% for value, label, icon in [("light", "Light", "sun"), ("dark", "Dark", "moon-stars"), ("auto", "System", "circle-half")] %}
+            <li><button type="button" class="dropdown-item" role="menuitemradio" aria-checked="false"
+                        data-theme-value="{{ value }}"><i class="bi bi-{{ icon }}" aria-hidden="true"></i> {{ label }}</button></li>
+            {% endfor %}
+          </ul>
+        </div>
+        <div class="dropdown">
+          <button type="button" class="btn btn-user" data-bs-toggle="dropdown" aria-expanded="false">
+            {{ avatar(user.display_name, user.id) }}<span class="user-name">{{ user.display_name }}</span>
+            <i class="bi bi-chevron-down small" aria-hidden="true"></i>
+          </button>
+          <div class="dropdown-menu dropdown-menu-end" role="menu">
+            <div class="dropdown-header">
+              <div class="fw-semibold text-body">{{ user.display_name }}</div>
+              <div class="small">@{{ user.username }} · {{ user.role|capitalize }}</div>
+            </div>
+            <form method="post" action="/logout">
+              <button type="submit" class="dropdown-item" role="menuitem">
+                <i class="bi bi-box-arrow-right" aria-hidden="true"></i> Sign out
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <main id="main" class="main" tabindex="-1">{% block main %}{% endblock %}</main>
+      <div id="panel-slot" class="panel-slot">
+        {% if panel_open %}{% include "partials/panel.html" %}{% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toasts" class="toast-container position-fixed bottom-0 end-0 p-3"></div>
+
+<div class="modal" id="new-ticket" tabindex="-1" aria-labelledby="new-ticket-title" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable modal-fullscreen-sm-down">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title h5" id="new-ticket-title">New ticket</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      {% with values={}, errors={} %}{% include "partials/new_ticket_form.html" %}{% endwith %}
+    </div>
+  </div>
+</div>
+</body>
+{% endblock %}

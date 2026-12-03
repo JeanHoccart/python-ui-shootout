@@ -1,0 +1,9 @@
+[project]
+name = "helpdesk-nicegui"
+version = "0.1.0"
+description = "Helpdesk reference application built with NiceGUI"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "nicegui==3.18.0",
+]

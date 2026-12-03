@@ -1,0 +1,31 @@
+<nav id="sidebar-nav" class="sidebar-nav" aria-label="Views"
+     hx-get="/partials/nav?active={{ active }}" hx-trigger="sse:changed" hx-swap="morph:outerHTML">
+  <div class="nav-section">Views</div>
+  <ul class="nav flex-column">
+    {% for key, (label, icon) in T.VIEWS.items() %}
+    <li class="nav-item">
+      <a class="nav-link{% if active == key %} active{% endif %}" href="/tickets{% if key != 'all' %}?view={{ key }}{% endif %}"
+         {% if active == key %}aria-current="page"{% endif %}>
+        <i class="bi bi-{{ icon }}" aria-hidden="true"></i>
+        <span class="nav-label">{{ label }}</span>
+        <span class="nav-count">{{ view_counts[key]|num }}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+  <div class="nav-section">Workspace</div>
+  <ul class="nav flex-column">
+    <li class="nav-item">
+      <a class="nav-link{% if active == 'board' %} active{% endif %}" href="/board"
+         {% if active == 'board' %}aria-current="page"{% endif %}>
+        <i class="bi bi-kanban" aria-hidden="true"></i><span class="nav-label">Board</span>
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link{% if active == 'dashboard' %} active{% endif %}" href="/dashboard"
+         {% if active == 'dashboard' %}aria-current="page"{% endif %}>
+        <i class="bi bi-bar-chart-line" aria-hidden="true"></i><span class="nav-label">Dashboard</span>
+      </a>
+    </li>
+  </ul>
+</nav>

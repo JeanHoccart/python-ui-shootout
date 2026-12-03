@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.db
+*.db-shm
+*.db-wal
+.data/
+.scratch/
+node_modules/
+.web/
+.reflex/
+.states/
+.bretzel/
+test-results/

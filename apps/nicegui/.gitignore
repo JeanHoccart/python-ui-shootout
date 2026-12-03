@@ -1,0 +1,5 @@
+.scratch/
+.nicegui/
+.data/
+.venv/
+__pycache__/

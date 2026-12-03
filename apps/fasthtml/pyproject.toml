@@ -1,0 +1,17 @@
+[project]
+name = "helpdesk-fasthtml"
+version = "0.1.0"
+description = "Helpdesk reference app (SPEC.md) built with FastHTML"
+requires-python = "==3.12.*"
+dependencies = [
+    "python-fasthtml==0.14.14",
+    "uvicorn==0.54.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==9.1.1",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

@@ -1,0 +1,14 @@
+<div class="toast align-items-center" role="status" aria-atomic="true" data-bs-delay="{{ 10000 if toast.undo else 5000 }}">
+  <div class="d-flex align-items-center gap-2 px-3 py-2">
+    <i class="bi bi-{{ toast.icon or 'info-circle' }} toast-icon" aria-hidden="true"></i>
+    <span class="toast-message me-auto">{{ toast.message }}</span>
+    {% if toast.undo %}
+    <button type="button" class="btn btn-sm btn-link fw-semibold" hx-post="/undo/{{ toast.undo }}"
+            hx-target="closest .toast" hx-swap="outerHTML">Undo</button>
+    {% elif toast.link %}
+    <button type="button" class="btn btn-sm btn-link fw-semibold" hx-get="/tickets/{{ toast.link }}/panel"
+            hx-target="#panel-slot">Open</button>
+    {% endif %}
+    <button type="button" class="btn-close btn-sm" data-bs-dismiss="toast" aria-label="Dismiss"></button>
+  </div>
+</div>

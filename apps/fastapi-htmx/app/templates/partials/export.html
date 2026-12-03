@@ -1,0 +1,17 @@
+{% if job %}
+<div id="export" class="export" hx-get="/export/{{ job_id }}" hx-trigger="load delay:200ms" hx-swap="outerHTML">
+  <div class="progress export-progress" role="progressbar" aria-label="Exporting tickets"
+       aria-valuenow="{{ job.percent }}" aria-valuemin="0" aria-valuemax="100">
+    <div class="progress-bar progress-bar-striped progress-bar-animated" style="width: {{ job.percent }}%"></div>
+  </div>
+  <span class="export-text">Exporting… {{ job.percent }}%</span>
+</div>
+{% else %}
+<div id="export" class="export">
+  {% if error %}<span class="text-danger small">{{ error }}</span>{% endif %}
+  <button type="button" class="btn btn-outline-secondary btn-sm" hx-post="/export"
+          hx-include="#filters, #search" hx-target="#export" hx-swap="outerHTML">
+    <i class="bi bi-download" aria-hidden="true"></i> Export CSV
+  </button>
+</div>
+{% endif %}

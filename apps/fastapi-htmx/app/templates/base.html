@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Helpdesk{% endblock %} · Helpdesk</title>
+  <meta name="color-scheme" content="light dark">
+  <meta name="htmx-config" content='{"historyCacheSize": 0, "disableInheritance": true, "historyRestoreAsHxRequest": false, "defaultSettleDelay": 0, "responseHandling": [{"code": "204", "swap": false}, {"code": "[23]..", "swap": true}, {"code": "422", "swap": true}, {"code": "[45]..", "swap": false, "error": true}]}'>
+  <script>
+    {# Apply the remembered (or system) theme before the first paint. #}
+    try {
+      const saved = localStorage.getItem("theme");
+      const dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.dataset.bsTheme = dark ? "dark" : "light";
+    } catch (e) {}
+  </script>
+  <link rel="icon" href="{{ static('favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ static('vendor/bootstrap-5.3.8.min.css') }}">
+  <link rel="stylesheet" href="{{ static('vendor/bootstrap-icons/bootstrap-icons.min.css') }}">
+  <link rel="stylesheet" href="{{ static('css/app.css') }}">
+  <script defer src="{{ static('vendor/bootstrap-5.3.8.bundle.min.js') }}"></script>
+  <script defer src="{{ static('vendor/htmx-2.0.11.min.js') }}"></script>
+  <script defer src="{{ static('vendor/htmx-ext-sse-2.2.4.min.js') }}"></script>
+  <script defer src="{{ static('vendor/idiomorph-ext-0.7.4.min.js') }}"></script>
+  <script defer src="{{ static('js/app.js') }}"></script>
+</head>
+{% block body %}{% endblock %}
+</html>

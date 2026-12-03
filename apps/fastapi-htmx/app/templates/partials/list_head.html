@@ -1,0 +1,13 @@
+{# Parts of the list header that follow the data; re-sent out of band with every list update. #}
+{% set oob = oob|default(false) %}
+<div id="status-group" class="btn-group status-group" role="group" aria-label="Status"{% if oob %} hx-swap-oob="morph"{% endif %}>
+  {% for s in T.STATUSES %}
+  <button type="button" class="btn status-toggle st-{{ s }}" aria-pressed="{{ 'true' if s in lq.status else 'false' }}"
+          data-toggle-input="status-{{ s }}">
+    <span class="pill-dot" aria-hidden="true"></span>{{ s|capitalize }} <span class="count">{{ result.status_counts[s]|num }}</span>
+  </button>
+  {% endfor %}
+  {% for s in T.STATUSES %}
+  <input type="checkbox" hidden name="status" value="{{ s }}" id="status-{{ s }}"{% if s in lq.status %} checked{% endif %}>
+  {% endfor %}
+</div>

@@ -1,0 +1,7 @@
+{# Response to a filter change, a live refresh or a bulk action: rows for #rows, the rest out of band. #}
+{% include "partials/rows.html" %}
+<template>{% with oob=true %}{% include "partials/list_head.html" %}{% endwith %}</template>
+<template><span id="result-count" class="result-count" hx-swap-oob="true">{{ plural(result.total, 'ticket') }}</span></template>
+<template><span id="priority-badge" class="filter-badge" hx-swap-oob="true">{{ lq.priority|length or '' }}</span></template>
+<template><span id="assignee-badge" class="filter-badge" hx-swap-oob="true">{{ lq.assignee|length or '' }}</span></template>
+{% if toast %}{% include "partials/toast_oob.html" %}{% endif %}

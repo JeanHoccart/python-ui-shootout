@@ -1,0 +1,50 @@
+{% if ticket %}
+<aside class="ticket-panel" id="ticket-panel" aria-labelledby="ticket-heading" data-ticket-id="{{ ticket.id }}">
+  <div class="panel-bar">
+    <span class="panel-kicker"><i class="bi bi-ticket-detailed" aria-hidden="true"></i> Ticket</span>
+    <span id="save-status" class="save-status" role="status"></span>
+    <div class="panel-actions">
+      {% if user.is_admin %}
+      <button type="button" class="btn btn-sm btn-outline-danger" hx-post="/tickets/{{ ticket.id }}/delete"
+              hx-target="#panel-slot"><i class="bi bi-trash" aria-hidden="true"></i> Delete ticket</button>
+      {% endif %}
+      <button type="button" class="btn btn-icon btn-sm" aria-label="Close panel" title="Close (Esc)"
+              hx-get="/panel/close" hx-target="#panel-slot" data-close-panel><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+    </div>
+  </div>
+  <div id="panel-live" class="panel-scroll" hx-get="/tickets/{{ ticket.id }}/panel?part=live"
+       hx-trigger="sse:changed" hx-swap="morph:innerHTML">
+    {% include "partials/panel_live.html" %}
+  </div>
+  <form class="reply" hx-post="/tickets/{{ ticket.id }}/comments" hx-target="#panel-live" hx-swap="morph:innerHTML"
+        hx-trigger="submit, keydown[(ctrlKey||metaKey)&&key=='Enter']"
+        hx-on::after-request="if (event.detail.successful && event.detail.elt === this) Helpdesk.resetForm(this)">
+    <label for="reply" class="visually-hidden">Reply</label>
+    <textarea id="reply" name="body" class="form-control" rows="2" maxlength="{{ T.REPLY_MAX }}"
+              placeholder="Write a reply…" data-counter="reply-counter" data-max="{{ T.REPLY_MAX }}"></textarea>
+    <div class="reply-foot">
+      <span class="text-body-tertiary small"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> to send</span>
+      <span id="reply-counter" class="counter ms-auto">0/{{ T.REPLY_MAX }}</span>
+      <button type="submit" class="btn btn-primary btn-sm" data-needs-text="reply">
+        <i class="bi bi-send" aria-hidden="true"></i> Send
+      </button>
+    </div>
+  </form>
+</aside>
+{% else %}
+<aside class="ticket-panel" aria-labelledby="ticket-heading">
+  <div class="panel-bar">
+    <span class="panel-kicker"><i class="bi bi-ticket-detailed" aria-hidden="true"></i> Ticket</span>
+    <div class="panel-actions">
+      <button type="button" class="btn btn-icon btn-sm" aria-label="Close panel" title="Close (Esc)"
+              hx-get="/panel/close" hx-target="#panel-slot" data-close-panel><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+    </div>
+  </div>
+  <div class="empty-state">
+    <span class="empty-icon" aria-hidden="true"><i class="bi bi-question-circle"></i></span>
+    <h2 id="ticket-heading" class="empty-title">Ticket not found</h2>
+    <p class="text-body-secondary">Ticket #{{ ticket_id }} does not exist or was deleted.</p>
+    <a class="btn btn-outline-primary btn-sm" href="/tickets">Back to all tickets</a>
+  </div>
+</aside>
+{% endif %}

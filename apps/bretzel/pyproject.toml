@@ -1,0 +1,8 @@
+[project]
+name = "helpdesk-bretzel"
+version = "0.1.0"
+description = "The Helpdesk reference application, built with Bretzel"
+requires-python = "==3.12.*"
+dependencies = [
+    "bretzel[css]==0.1.0a10",
+]

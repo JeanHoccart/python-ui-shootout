@@ -1,0 +1,24 @@
+{% macro status_pill(status) -%}
+<span class="pill pill-{{ status }}"><span class="pill-dot" aria-hidden="true"></span>{{ status|capitalize }}</span>
+{%- endmacro %}
+
+{% macro priority_pill(priority) -%}
+<span class="pill pill-{{ priority }}">
+  {%- if priority == 'urgent' %}<i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i>
+  {%- elif priority == 'high' %}<i class="bi bi-arrow-up" aria-hidden="true"></i>
+  {%- elif priority == 'low' %}<i class="bi bi-arrow-down" aria-hidden="true"></i>
+  {%- endif %}{{ priority|capitalize }}</span>
+{%- endmacro %}
+
+{% macro avatar(name, uid=0, size='') -%}
+<span class="avatar avatar-{{ uid % 6 }} {{ size }}" aria-hidden="true">{{ name|initials }}</span>
+{%- endmacro %}
+
+{% macro assignee(name, uid) -%}
+{% if name %}<span class="who">{{ avatar(name, uid) }}<span class="text-truncate">{{ name }}</span></span>
+{%- else %}<span class="who text-body-tertiary"><span class="avatar avatar-empty" aria-hidden="true"><i class="bi bi-person"></i></span><span>Unassigned</span></span>{% endif %}
+{%- endmacro %}
+
+{% macro when(ts, now) -%}
+<time datetime="{{ ts }}" title="{{ ts|utc }}">{{ ts|reltime(now) }}</time>
+{%- endmacro %}

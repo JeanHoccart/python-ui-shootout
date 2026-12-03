@@ -1,0 +1,16 @@
+{% extends "shell.html" %}
+{% block title %}Board{% endblock %}
+{% block search_form_attrs %}hx-on:submit="event.preventDefault()"{% endblock %}
+{% block search_attrs %}hx-get="/board" hx-trigger="input changed delay:250ms, search" hx-target="#board"
+       hx-swap="morph:outerHTML" hx-sync="this:replace"{% endblock %}
+{% block main %}
+<div class="board-page">
+  <div class="page-head">
+    <div class="page-heading">
+      <h1 class="page-title"><i class="bi bi-kanban" aria-hidden="true"></i>Board</h1>
+      <span class="text-body-secondary small d-none d-sm-inline">Drag a card to another column, or use its <i class="bi bi-three-dots" aria-label="more"></i> menu.</span>
+    </div>
+  </div>
+  {% include "partials/board.html" %}
+</div>
+{% endblock %}

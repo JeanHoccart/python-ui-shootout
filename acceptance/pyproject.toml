@@ -1,0 +1,14 @@
+[project]
+name = "helpdesk-acceptance"
+version = "0.1.0"
+description = "Framework-agnostic acceptance suite for the Helpdesk app"
+requires-python = ">=3.12"
+dependencies = [
+    "pytest==9.1.1",
+    "pytest-playwright==0.10.0",
+    "playwright==1.64.0",
+]
+
+[tool.pytest.ini_options]
+addopts = "--browser chromium"
+testpaths = ["."]

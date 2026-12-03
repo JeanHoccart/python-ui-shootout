@@ -1,0 +1,9 @@
+{% for c in customers %}
+<li role="option" id="customer-{{ c.id }}" class="dropdown-item combobox-option" aria-selected="false"
+    aria-label="{{ c.name }}" data-id="{{ c.id }}" data-name="{{ c.name }}" data-email="{{ c.email }}">
+  <span class="opt-name">{{ c.name|highlight(customer_q.strip()) }}</span>
+  <span class="opt-company">{{ c.company }}</span>
+</li>
+{% else %}
+<li class="dropdown-item-text text-body-secondary small" role="presentation">No customer matches “{{ customer_q }}”</li>
+{% endfor %}

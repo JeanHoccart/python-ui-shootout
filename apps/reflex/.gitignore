@@ -1,0 +1,11 @@
+.web
+__pycache__/
+.states
+assets/external/
+*.py[cod]
+*.db
+.data/
+.scratch/
+.reflex/
+uploaded_files/
+.pytest_cache/

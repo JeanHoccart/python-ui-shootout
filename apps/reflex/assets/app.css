@@ -1,0 +1,9 @@
+/* The only hand-written CSS of the app: helpers Radix Themes has no prop for. */
+.tabular { font-variant-numeric: tabular-nums; }
+.truncate { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+mark { background: var(--amber-a5); color: inherit; border-radius: 2px; padding: 0 1px; }
+/* Ticket table columns that give way on narrow screens or beside the panel. */
+@media (max-width: 767px) { .col-wide { display: none; } }
+@media (max-width: 1199px) { .col-desktop { display: none; } }
+.with-panel .col-side { display: none; }
+.tickets table { table-layout: fixed; width: 100%; }

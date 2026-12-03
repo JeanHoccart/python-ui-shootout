@@ -1,0 +1,118 @@
+{
+  "framework": "fastapi-react",
+  "startup_s": 0.58,
+  "rss_idle_mb": 51,
+  "rss_1_user_mb": 56,
+  "profiles": {
+    "local": {
+      "cold_open": {
+        "ms": 566,
+        "bytes": 285504
+      },
+      "load_list": {
+        "ms": 256,
+        "bytes": 7905
+      },
+      "search": {
+        "ms": 488,
+        "bytes": 3049
+      },
+      "open_ticket": {
+        "ms": 147,
+        "bytes": 1375
+      },
+      "typing_counter": {
+        "ms": 43,
+        "bytes": 0
+      },
+      "change_status": {
+        "ms": 103,
+        "bytes": 5545
+      },
+      "idle_bytes_10s": 0
+    },
+    "wifi": {
+      "cold_open": {
+        "ms": 629,
+        "bytes": 285501
+      },
+      "load_list": {
+        "ms": 288,
+        "bytes": 7902
+      },
+      "search": {
+        "ms": 479,
+        "bytes": 3019
+      },
+      "open_ticket": {
+        "ms": 152,
+        "bytes": 1023
+      },
+      "typing_counter": {
+        "ms": 24,
+        "bytes": 0
+      },
+      "change_status": {
+        "ms": 109,
+        "bytes": 2693
+      },
+      "idle_bytes_10s": 0
+    },
+    "4g": {
+      "cold_open": {
+        "ms": 1228,
+        "bytes": 285501
+      },
+      "load_list": {
+        "ms": 733,
+        "bytes": 7902
+      },
+      "search": {
+        "ms": 629,
+        "bytes": 2936
+      },
+      "open_ticket": {
+        "ms": 307,
+        "bytes": 1024
+      },
+      "typing_counter": {
+        "ms": 54,
+        "bytes": 0
+      },
+      "change_status": {
+        "ms": 228,
+        "bytes": 3321
+      },
+      "idle_bytes_10s": 0
+    },
+    "bad": {
+      "cold_open": {
+        "ms": 1847,
+        "bytes": 285503
+      },
+      "load_list": {
+        "ms": 1208,
+        "bytes": 7904
+      },
+      "search": {
+        "ms": 802,
+        "bytes": 3052
+      },
+      "open_ticket": {
+        "ms": 461,
+        "bytes": 1042
+      },
+      "typing_counter": {
+        "ms": 59,
+        "bytes": 0
+      },
+      "change_status": {
+        "ms": 450,
+        "bytes": 3391
+      },
+      "idle_bytes_10s": 193
+    }
+  },
+  "rss_20_users_mb": 60,
+  "users_signed_in": 20
+}

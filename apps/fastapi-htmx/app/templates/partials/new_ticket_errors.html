@@ -1,0 +1,4 @@
+{# Errors of the New ticket form, swapped out of band so typed values and chosen files stay. #}
+{% for name in ("subject", "customer", "contact_email", "files") %}
+<div id="nt-{{ name }}-error" class="field-error" hx-swap-oob="true">{{ errors.get(name, '') }}</div>
+{% endfor %}

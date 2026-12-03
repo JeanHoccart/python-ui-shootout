@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block body %}
+<body class="login-page">
+<main class="login-card card shadow-sm">
+  <div class="card-body p-4 p-sm-5">
+    <div class="d-flex align-items-center gap-2 mb-4">
+      <span class="brand-mark" aria-hidden="true"><i class="bi bi-life-preserver"></i></span>
+      <span class="brand-name">Helpdesk</span>
+    </div>
+    <h1 class="h4 mb-1">Sign in</h1>
+    <p class="text-body-secondary mb-4">Welcome back. Sign in to your support workspace.</p>
+    {% if error %}
+    <div class="alert alert-danger d-flex align-items-center gap-2 py-2" role="alert">
+      <i class="bi bi-exclamation-circle" aria-hidden="true"></i><span>{{ error }}</span>
+    </div>
+    {% endif %}
+    <form method="post" action="/login" class="vstack gap-3">
+      <div>
+        <label class="form-label" for="username">Username</label>
+        <input class="form-control" id="username" name="username" value="{{ username or '' }}"
+               autocomplete="username" autocapitalize="none" required {% if not username %}autofocus{% endif %}>
+      </div>
+      <div>
+        <label class="form-label" for="password">Password</label>
+        <input class="form-control" id="password" name="password" type="password"
+               autocomplete="current-password" required {% if username %}autofocus{% endif %}>
+      </div>
+      <button class="btn btn-primary w-100 mt-2" type="submit">Sign in</button>
+    </form>
+    <p class="small text-body-tertiary mt-4 mb-0">Demo accounts: admin, agent, carol, dave (password = username).</p>
+  </div>
+</main>
+</body>
+{% endblock %}

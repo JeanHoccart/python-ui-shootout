@@ -1,0 +1,111 @@
+/* Helpdesk: the few styles Quasar props and Tailwind classes do not cover. */
+
+:root {
+  --hd-header: 3.5rem;
+  --hd-border: rgb(229 231 235);
+  --hd-surface: #fff;
+  --hd-muted-surface: rgb(249 250 251);
+  --hd-text: rgb(31 41 55);
+}
+body { --hd-accent: var(--q-primary); }  /* on body, where app.colors defines --q-primary */
+body.body--dark {
+  --hd-border: rgb(255 255 255 / 0.1);
+  --hd-surface: #121212;
+  --hd-muted-surface: #181818;
+  --hd-text: rgb(243 244 246);
+  --hd-accent: #a5b4fc;  /* indigo-300: the primary indigo is too dark for text on a dark surface */
+}
+/* Quasar's .text-primary is !important in the late "quasar_importants" layer; an !important
+   declaration in an earlier layer (NiceGUI's "overrides") takes precedence over it */
+@layer overrides {
+  body.body--dark .text-primary { color: var(--hd-accent) !important; }
+}
+
+/* frame */
+.app-header { background: var(--hd-surface); color: var(--hd-text); border-bottom: 1px solid var(--hd-border); }
+.app-drawer { background: var(--hd-muted-surface); }
+
+body.login-page { background: var(--hd-muted-surface); }
+
+/* full-height app pages: only inner panes scroll */
+.nicegui-content { padding: 0; }
+.app-page { height: calc(100dvh - var(--hd-header)); }
+
+/* sidebar links */
+.nav-link {
+  display: flex; align-items: center; gap: 0.75rem; width: 100%;
+  padding: 0.45rem 0.75rem; border-radius: 0.5rem;
+  color: inherit; text-decoration: none; font-size: 0.875rem;
+}
+.nav-link:hover { background: rgb(127 127 127 / 0.1); }
+.nav-link.active {
+  background: color-mix(in srgb, var(--q-primary) 12%, transparent);
+  color: var(--hd-accent); font-weight: 600;
+}
+.nav-link .nav-count { margin-left: auto; font-size: 0.75rem; opacity: 0.7; font-variant-numeric: tabular-nums; }
+
+/* status / priority pills */
+.pill {
+  display: inline-flex; align-items: center; gap: 0.375rem; white-space: nowrap;
+  padding: 0.125rem 0.625rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 500; line-height: 1.25rem;
+}
+.pill-dot { width: 0.375rem; height: 0.375rem; border-radius: 9999px; background: currentColor; }
+
+/* status filter toggles */
+.toggle-chip { border: 1px solid var(--hd-border); border-radius: 9999px; }
+.toggle-chip[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--q-primary) 12%, transparent);
+  border-color: var(--hd-accent); color: var(--hd-accent);
+}
+
+/* ticket table inside its scroll area: sticky header, comfortable rows */
+.table-scroller .q-scrollarea__content { padding: 0; gap: 0; }
+.ticket-table { width: 100%; background: transparent; }
+.ticket-table .q-table__middle { overflow: visible; }
+.ticket-table thead th {
+  position: sticky; top: 0; z-index: 2; background: var(--hd-surface);
+  font-size: 0.8rem; font-weight: 600; opacity: 0.75;
+}
+.ticket-table tbody td { height: 44px; }
+.ticket-table .subject-link { color: inherit; text-decoration: none; font-weight: 500; }
+.ticket-table .subject-link:hover { color: var(--q-primary); text-decoration: underline; }
+.ticket-table td { white-space: nowrap; }
+.ticket-table td.subject-cell { white-space: normal; min-width: 12rem; }
+@media (max-width: 599.98px) {
+  .ticket-table td.subject-cell { min-width: 0; }
+  .ticket-table th, .ticket-table td { padding-left: 6px; padding-right: 6px; }
+}
+mark { background: rgb(253 224 71 / 0.6); color: inherit; border-radius: 2px; padding: 0 1px; }
+body.body--dark mark { background: rgb(234 179 8 / 0.35); }
+
+/* the nested sub_pages holding the panel adds no box of its own */
+.nicegui-sub-pages.panel-host { display: contents; }
+
+/* ticket panel: beside the list on wide screens, over it on narrow ones */
+.ticket-panel { background: var(--hd-surface); border-left: 1px solid var(--hd-border); }
+@media (max-width: 1279.98px) {
+  .ticket-panel { position: fixed; top: var(--hd-header); right: 0; bottom: 0; height: auto; z-index: 2000;
+                  box-shadow: -8px 0 24px rgb(0 0 0 / 0.15); }
+}
+.ticket-panel.overlay { position: fixed; top: var(--hd-header); right: 0; bottom: 0; height: auto; z-index: 2000;
+                        box-shadow: -8px 0 24px rgb(0 0 0 / 0.15); }
+.panel-scroller .q-scrollarea__content { padding: 0; }
+.bubble { background: var(--hd-muted-surface); border: 1px solid var(--hd-border); border-radius: 0.75rem; }
+
+/* attachments drop zone (QUploader) */
+.drop-zone .q-uploader__header { background: var(--hd-muted-surface) !important; color: inherit !important; }
+.drop-zone { border-style: dashed; }
+.drop-zone .q-uploader__list { min-height: 0; padding: 0 0.5rem; }
+.drop-zone .q-uploader__list:not(:empty) { padding: 0.5rem; }
+.drop-zone.q-uploader--dnd .q-uploader__list { outline: 2px dashed var(--q-primary); outline-offset: -6px; }
+
+/* board */
+.board-column { background: var(--hd-muted-surface); border: 1px solid var(--hd-border); border-radius: 0.75rem; }
+.board-card { cursor: grab; }
+.board-card:active { cursor: grabbing; }
+
+/* keyboard hint */
+kbd {
+  font: 500 0.7rem/1 ui-monospace, monospace; padding: 0.15rem 0.35rem;
+  border: 1px solid var(--hd-border); border-radius: 0.25rem; opacity: 0.8;
+}

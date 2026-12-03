@@ -1,0 +1,17 @@
+[project]
+name = "helpdesk-reflex"
+version = "0.1.0"
+description = "Helpdesk reference app built with Reflex"
+requires-python = "==3.12.*"
+dependencies = [
+    "reflex==0.10.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==9.1.1",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

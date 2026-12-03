@@ -1,0 +1,60 @@
+[server]
+headless = true
+runOnSave = false
+fileWatcherType = "none"
+enableStaticServing = true
+
+[client]
+toolbarMode = "viewer"
+showErrorDetails = "type"
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+baseRadius = "8px"
+buttonRadius = "8px"
+showWidgetBorder = true
+showSidebarBorder = true
+baseFontSize = 14
+linkUnderline = false
+paddingTop = "1.5rem"
+paddingBottom = "2rem"
+
+[theme.light]
+primaryColor = "#2563EB"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F1F5F9"
+textColor = "#0F172A"
+borderColor = "#E2E8F0"
+linkColor = "#1D4ED8"
+blueColor = "#2563EB"
+orangeColor = "#D97706"
+greenColor = "#16A34A"
+redColor = "#DC2626"
+grayColor = "#64748B"
+dataframeHeaderBackgroundColor = "#F8FAFC"
+dataframeBorderColor = "#E2E8F0"
+
+[theme.dark]
+primaryColor = "#3B82F6"
+backgroundColor = "#0B1120"
+secondaryBackgroundColor = "#172033"
+textColor = "#E2E8F0"
+borderColor = "#263247"
+linkColor = "#93C5FD"
+blueColor = "#60A5FA"
+orangeColor = "#FBBF24"
+greenColor = "#4ADE80"
+redColor = "#F87171"
+grayColor = "#94A3B8"
+dataframeHeaderBackgroundColor = "#111A2B"
+dataframeBorderColor = "#263247"
+
+[theme.light.sidebar]
+backgroundColor = "#F8FAFC"
+secondaryBackgroundColor = "#EEF2F7"
+
+[theme.dark.sidebar]
+backgroundColor = "#070C17"
+secondaryBackgroundColor = "#131C2E"

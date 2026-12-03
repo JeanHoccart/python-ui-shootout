@@ -1,0 +1,47 @@
+{% from "macros.html" import priority_pill, avatar %}
+<div id="board" class="board" data-q="{{ q }}"
+     hx-get="/board?{{ T.ListQuery(q=q).qs(live=1) }}" hx-trigger="sse:changed" hx-swap="morph:outerHTML">
+  {% for col in columns %}
+  {% set s = col.status %}
+  <section class="board-col" aria-labelledby="col-{{ s }}-title" data-status="{{ s }}">
+    <h2 id="col-{{ s }}-title" class="board-col-title">
+      <span class="pill-dot dot-{{ s }}" aria-hidden="true"></span>{{ s|capitalize }} <span class="board-count">{{ col.total|num }}</span>
+    </h2>
+    <ol class="board-cards">
+      {% for t in col.cards %}
+      <li class="board-card" draggable="true" data-id="{{ t.id }}">
+        <div class="board-card-top">
+          <span class="ticket-id">#{{ t.id }}</span>
+          {{ priority_pill(t.priority) }}
+          <div class="dropdown ms-auto">
+            <button type="button" class="btn btn-icon btn-xs" data-bs-toggle="dropdown" aria-expanded="false"
+                    aria-label="Move ticket #{{ t.id }}"><i class="bi bi-three-dots" aria-hidden="true"></i></button>
+            <ul class="dropdown-menu dropdown-menu-end" role="menu">
+              <li><h3 class="dropdown-header">Move to</h3></li>
+              {% for target in T.STATUSES if target != s %}
+              <li><button type="button" class="dropdown-item" role="menuitem" hx-post="/tickets/{{ t.id }}/move"
+                          hx-vals='{"status": "{{ target }}"}' hx-include="#board-q" hx-target="#board"
+                          hx-swap="morph:outerHTML"><span class="pill-dot dot-{{ target }}" aria-hidden="true"></span>{{ target|capitalize }}</button></li>
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+        <a class="board-card-subject" href="{{ T.ListQuery(q=q).url('/board', ticket=t.id) }}" draggable="false"
+           hx-get="/tickets/{{ t.id }}/panel" hx-target="#panel-slot">{{ t.subject|highlight(q) }}</a>
+        <div class="board-card-foot">
+          <span class="text-truncate">{{ t.customer|highlight(q) }}</span>
+          {% if t.assignee %}<span title="{{ t.assignee }}">{{ avatar(t.assignee, t.assignee_id) }}</span>
+          {% else %}<span class="avatar avatar-empty" title="Unassigned" aria-hidden="true"><i class="bi bi-person"></i></span>{% endif %}
+        </div>
+      </li>
+      {% else %}
+      <li class="board-empty">No {{ s }} tickets{% if q %} match “{{ q }}”{% endif %}</li>
+      {% endfor %}
+    </ol>
+    {% if col.more %}
+    <a class="board-more" href="{{ T.ListQuery(q=q, status=(s,)).url() }}">+{{ col.more|num }} more</a>
+    {% endif %}
+  </section>
+  {% endfor %}
+  <input type="hidden" id="board-q" name="q" value="{{ q }}">
+</div>

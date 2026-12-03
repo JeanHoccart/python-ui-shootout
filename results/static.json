@@ -1,0 +1,114 @@
+{
+  "streamlit": {
+    "lines": {
+      "python": 1105,
+      "js": 226,
+      "css": 128,
+      "templates": 47
+    },
+    "lines_total": 1506,
+    "files": 20,
+    "python_packages": 34,
+    "venv_bytes": 378523080,
+    "node_modules_bytes": 0,
+    "has_build_step": false
+  },
+  "nicegui": {
+    "lines": {
+      "python": 1586,
+      "js": 0,
+      "css": 85,
+      "templates": 0
+    },
+    "lines_total": 1671,
+    "files": 14,
+    "python_packages": 49,
+    "venv_bytes": 81027534,
+    "node_modules_bytes": 0,
+    "has_build_step": false
+  },
+  "reflex": {
+    "lines": {
+      "python": 2413,
+      "js": 0,
+      "css": 7,
+      "templates": 0
+    },
+    "lines_total": 2420,
+    "files": 16,
+    "python_packages": 44,
+    "venv_bytes": 44675494,
+    "node_modules_bytes": 246592860,
+    "has_build_step": true
+  },
+  "fasthtml": {
+    "lines": {
+      "python": 1301,
+      "js": 68,
+      "css": 409,
+      "templates": 0
+    },
+    "lines_total": 1778,
+    "files": 13,
+    "python_packages": 31,
+    "venv_bytes": 36490105,
+    "node_modules_bytes": 0,
+    "has_build_step": false
+  },
+  "dash": {
+    "lines": {
+      "python": 1947,
+      "js": 216,
+      "css": 189,
+      "templates": 0
+    },
+    "lines_total": 2352,
+    "files": 21,
+    "python_packages": 43,
+    "venv_bytes": 141831214,
+    "node_modules_bytes": 0,
+    "has_build_step": false
+  },
+  "fastapi-htmx": {
+    "lines": {
+      "python": 1033,
+      "js": 208,
+      "css": 401,
+      "templates": 756
+    },
+    "lines_total": 2398,
+    "files": 39,
+    "python_packages": 18,
+    "venv_bytes": 11297904,
+    "node_modules_bytes": 0,
+    "has_build_step": false
+  },
+  "bretzel": {
+    "lines": {
+      "python": 1536,
+      "js": 0,
+      "css": 0,
+      "templates": 0
+    },
+    "lines_total": 1536,
+    "files": 20,
+    "python_packages": 26,
+    "venv_bytes": 157996043,
+    "node_modules_bytes": 0,
+    "has_build_step": true
+  },
+  "fastapi-react": {
+    "lines": {
+      "python": 677,
+      "js": 2515,
+      "css": 236,
+      "templates": 14
+    },
+    "lines_total": 3442,
+    "files": 33,
+    "python_packages": 24,
+    "venv_bytes": 18103313,
+    "node_modules_bytes": 189172002,
+    "has_build_step": true
+  }
+}

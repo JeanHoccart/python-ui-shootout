@@ -1,0 +1,105 @@
+{% from "macros.html" import avatar, when %}
+{% set tid = ticket.id %}
+{% set errors = errors or {} %}
+{% set field_attrs %}hx-post="/tickets/{{ tid }}/fields" hx-include="#ticket-fields" hx-target="#panel-live" hx-swap="morph:innerHTML" hx-sync="#ticket-fields:queue all"{% endset %}
+{% if saved %}
+<template><span id="save-status" hx-swap-oob="innerHTML"><i class="bi bi-check2-circle" aria-hidden="true"></i> Saved</span></template>
+{% endif %}
+<header class="panel-head">
+  <h2 id="ticket-heading" class="ticket-title">#{{ tid }} {{ ticket.subject }}</h2>
+  <div class="ticket-meta">
+    <span><i class="bi bi-building" aria-hidden="true"></i> {{ ticket.customer }} · {{ ticket.company }}</span>
+    <span><i class="bi bi-clock" aria-hidden="true"></i> Opened {{ when(ticket.created_at, now) }}</span>
+    <span><i class="bi bi-arrow-repeat" aria-hidden="true"></i> Updated {{ when(ticket.updated_at, now) }}</span>
+  </div>
+</header>
+
+<div id="ticket-fields" class="ticket-fields">
+  <div class="field">
+    <label for="f-subject" class="form-label">Subject</label>
+    <input id="f-subject" name="subject" class="form-control{% if errors.subject %} is-invalid{% endif %}"
+           value="{{ values.subject }}" autocomplete="off" data-counter="subject-counter" data-max="{{ T.SUBJECT_MAX }}"
+           aria-describedby="subject-counter{% if errors.subject %} subject-error{% endif %}"
+           hx-trigger="change, keydown[key=='Enter']" {{ field_attrs }}>
+    <div class="field-foot">
+      {% if errors.subject %}<div id="subject-error" class="field-error">{{ errors.subject }}</div>{% endif %}
+      <span id="subject-counter" class="counter">{{ values.subject|trim|length }}/{{ T.SUBJECT_MAX }}</span>
+    </div>
+  </div>
+
+  <div class="field-grid">
+    <div class="field">
+      <label for="f-status" class="form-label">Status</label>
+      <select id="f-status" name="status" class="form-select pill-select pill-{{ values.status }}"
+              hx-trigger="change" {{ field_attrs }}>
+        {% for s in T.STATUSES %}<option value="{{ s }}"{% if values.status == s %} selected{% endif %}>{{ s|capitalize }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label for="f-priority" class="form-label">Priority</label>
+      <select id="f-priority" name="priority" class="form-select pill-select pill-{{ values.priority }}"
+              hx-trigger="change" {{ field_attrs }}>
+        {% for p in T.PRIORITIES|reverse %}<option value="{{ p }}"{% if values.priority == p %} selected{% endif %}>{{ p|capitalize }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label for="f-assignee" class="form-label">Assignee</label>
+      <select id="f-assignee" name="assignee_id" class="form-select pill-select pill-assignee"
+              hx-trigger="change" {{ field_attrs }}>
+        <option value=""{% if not values.assignee_id %} selected{% endif %}>Unassigned</option>
+        {% for u in users %}<option value="{{ u.id }}"{% if values.assignee_id|string == u.id|string %} selected{% endif %}>{{ u.display_name }}</option>{% endfor %}
+      </select>
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="f-email" class="form-label">Contact email</label>
+    <input id="f-email" name="contact_email" type="email" class="form-control{% if errors.contact_email %} is-invalid{% endif %}"
+           value="{{ values.contact_email }}" autocomplete="off"
+           {% if errors.contact_email %}aria-describedby="email-error"{% endif %}
+           hx-trigger="change, keydown[key=='Enter']" {{ field_attrs }}>
+    {% if errors.contact_email %}<div id="email-error" class="field-error">{{ errors.contact_email }}</div>{% endif %}
+  </div>
+</div>
+
+{% if attachments %}
+<div class="attachments">
+  <h3 class="section-title">Attachments</h3>
+  <ul class="attachment-list">
+    {% for a in attachments %}
+    <li>
+      <i class="bi bi-paperclip" aria-hidden="true"></i>
+      <a href="/tickets/{{ tid }}/attachments/{{ a.id }}" download>{{ a.filename }}</a>
+      <span class="text-body-tertiary small">{{ a.size|filesize }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}
+
+<div class="conversation">
+  <h3 class="section-title">Conversation</h3>
+  <ol id="timeline" class="timeline">
+    {% for item in timeline %}
+    {% if item.kind == 'event' %}
+    <li class="tl-event">
+      <span class="tl-event-icon" aria-hidden="true"><i class="bi bi-{{ 'arrow-left-right' if item.field == 'status' else 'pencil' }}"></i></span>
+      <span class="tl-event-text">{{ item.author }} changed {{ item.field }} from {{ item.old }} to {{ item.new }}</span>
+      <span class="tl-time">{{ when(item.at, now) }}</span>
+    </li>
+    {% else %}
+    <li class="tl-message{% if item.kind == 'description' %} from-customer{% endif %}">
+      {{ avatar(item.author, item.user_id or 0, 'avatar-customer' if item.kind == 'description' else '') }}
+      <div class="tl-bubble">
+        <div class="tl-head">
+          <span class="tl-author">{{ item.author }}</span>
+          {% if item.kind == 'description' %}<span class="tag">Customer</span>{% endif %}
+          <span class="tl-time">{{ when(item.at, now) }}</span>
+        </div>
+        <div class="tl-body">{{ item.body }}</div>
+      </div>
+    </li>
+    {% endif %}
+    {% endfor %}
+  </ol>
+</div>

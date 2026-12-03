@@ -1,0 +1,10 @@
+[project]
+name = "helpdesk-streamlit"
+version = "0.1.0"
+description = "Helpdesk reference app built with Streamlit"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "altair==6.3.0",
+    "pandas==3.0.6",
+    "streamlit==1.66.1",
+]

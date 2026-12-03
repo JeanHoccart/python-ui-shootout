@@ -1,0 +1,296 @@
+/* Layout glue Mantine does not provide: full-height split views, the side panel, the board grid. */
+
+.app-main {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  background: light-dark(var(--mantine-color-gray-0), var(--mantine-color-dark-8));
+}
+
+.route-progress {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 10;
+}
+
+.split {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.split-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+.page-scroller,
+.board-scroller {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+/* ── ticket list ─────────────────────────────────────────────────────── */
+
+.list-layout {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--mantine-color-body);
+}
+
+.list-toolbar {
+  padding: 14px 16px 12px;
+  border-bottom: 1px solid var(--mantine-color-default-border);
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+
+.filter-select {
+  width: 190px;
+}
+
+.sort-select {
+  width: 140px;
+}
+
+@media (max-width: 48em) {
+  .filter-select,
+  .sort-select {
+    flex: 1 1 140px;
+    width: auto;
+    min-width: 0;
+  }
+}
+
+.list-scroller {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  container-type: inline-size;
+}
+
+.ticket-table tbody tr[data-open] {
+  background: light-dark(var(--mantine-color-blue-0), var(--mantine-color-dark-5));
+  box-shadow: inset 3px 0 0 var(--mantine-primary-color-filled);
+}
+
+.ticket-table td {
+  white-space: nowrap;
+}
+
+/* Fixed layout: the subject takes the remaining width and ends with an ellipsis, so rows stay one line. */
+.ticket-table .col-subject {
+  overflow: hidden;
+}
+
+.ticket-table .subject-link {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.subject-link:hover {
+  color: var(--mantine-primary-color-filled) !important;
+}
+
+/* Fewer columns when the list gets narrow (side panel open, small screens). */
+@container (max-width: 960px) {
+  .ticket-table .col-customer,
+  .ticket-table .col-updated {
+    display: none;
+  }
+}
+
+@container (max-width: 760px) {
+  .ticket-table .col-assignee {
+    display: none;
+  }
+}
+
+@container (max-width: 560px) {
+  .ticket-table .col-priority {
+    display: none;
+  }
+}
+
+.status-dot {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+
+.status-dot-open { background: var(--mantine-color-blue-6); }
+.status-dot-pending { background: var(--mantine-color-yellow-6); }
+.status-dot-resolved { background: var(--mantine-color-green-6); }
+.status-dot-closed { background: var(--mantine-color-gray-5); }
+
+.status-toggle[aria-pressed='false'] {
+  border: 1px solid var(--mantine-color-default-border);
+}
+
+/* ── side panel ──────────────────────────────────────────────────────── */
+
+.ticket-panel {
+  display: flex;
+  flex-direction: column;
+  container-type: inline-size;
+  width: 540px;
+  flex-shrink: 0;
+  min-height: 0;
+  border-left: 1px solid var(--mantine-color-default-border);
+  background: var(--mantine-color-body);
+}
+
+@media (max-width: 75em) {
+  .ticket-panel {
+    position: absolute;
+    inset: 0 0 0 auto;
+    z-index: 150;
+    max-width: 100%;
+    box-shadow: var(--mantine-shadow-xl);
+  }
+}
+
+@media (max-width: 36em) {
+  .ticket-panel {
+    width: 100%;
+  }
+}
+
+.panel-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.panel-header {
+  padding: 14px 12px 10px 16px;
+  border-bottom: 1px solid var(--mantine-color-default-border);
+}
+
+.panel-title {
+  overflow-wrap: anywhere;
+  padding-top: 4px;
+}
+
+.panel-pills {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.3fr;
+  gap: var(--mantine-spacing-xs);
+}
+
+@container (max-width: 460px) {
+  .panel-pills {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .panel-pills > :last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+.panel-scroll {
+  flex: 1;
+  min-height: 0;
+}
+
+.reply-box {
+  padding: 12px 16px;
+  border-top: 1px solid var(--mantine-color-default-border);
+}
+
+.save-status {
+  min-width: 64px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── board ───────────────────────────────────────────────────────────── */
+
+.board-columns {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(250px, 1fr));
+  gap: 12px;
+  align-items: start;
+  padding: 0 16px 16px;
+}
+
+.board-column {
+  background: light-dark(var(--mantine-color-gray-1), var(--mantine-color-dark-7));
+  transition: background-color 120ms ease, outline-color 120ms ease;
+  outline: 2px dashed transparent;
+  outline-offset: -2px;
+}
+
+.board-column[data-over] {
+  outline-color: var(--mantine-primary-color-filled);
+  background: var(--mantine-primary-color-light);
+}
+
+.board-column-header {
+  border-bottom: 1px solid var(--mantine-color-default-border);
+}
+
+.board-card {
+  background: var(--mantine-color-body);
+}
+
+.board-card[data-overlay] {
+  cursor: grabbing;
+  transform: rotate(2deg);
+}
+
+.drag-handle {
+  cursor: grab;
+  touch-action: none;
+  color: var(--mantine-color-dimmed);
+  border-radius: 4px;
+  padding-right: 4px;
+}
+
+.drag-handle:hover {
+  background: var(--mantine-color-default-hover);
+}
+
+/* ── shell ───────────────────────────────────────────────────────────── */
+
+.nav-link {
+  border-radius: var(--mantine-radius-md);
+}
+
+.user-button {
+  border-radius: 999px;
+  padding: 2px;
+}
+
+.user-button:hover {
+  background: var(--mantine-color-default-hover);
+}
+
+.login-page {
+  background: light-dark(var(--mantine-color-gray-0), var(--mantine-color-dark-8));
+}

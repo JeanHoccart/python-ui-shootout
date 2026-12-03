@@ -1,0 +1,62 @@
+<form id="new-ticket-form" class="new-ticket-form" hx-post="/tickets" hx-encoding="multipart/form-data"
+      hx-swap="none" hx-disabled-elt="find button[type=submit]" novalidate>
+  <div class="modal-body vstack gap-3">
+    <div class="field">
+      <label for="nt-subject" class="form-label">Subject</label>
+      <input id="nt-subject" name="subject" class="form-control" autocomplete="off" placeholder="Short summary of the problem"
+             data-counter="nt-subject-counter" data-max="{{ T.SUBJECT_MAX }}" aria-describedby="nt-subject-counter">
+      <div class="field-foot">
+        <div id="nt-subject-error" class="field-error"></div>
+        <span id="nt-subject-counter" class="counter">0/{{ T.SUBJECT_MAX }}</span>
+      </div>
+    </div>
+    <div class="field">
+      <label for="nt-description" class="form-label">Description</label>
+      <textarea id="nt-description" name="description" class="form-control" rows="3"
+                placeholder="What happened? What has the customer already tried?"></textarea>
+    </div>
+    <div class="row g-3">
+      <div class="col-sm-6 field combobox" data-combobox>
+        <label for="nt-customer" class="form-label">Customer</label>
+        <input id="nt-customer" name="customer_q" class="form-control" role="combobox" autocomplete="off"
+               aria-autocomplete="list" aria-expanded="false" aria-controls="nt-customer-list"
+               placeholder="Type a name…" hx-get="/customers" hx-trigger="input changed delay:150ms, focus"
+               hx-target="#nt-customer-list" hx-sync="this:replace">
+        <input type="hidden" name="customer_id" id="nt-customer-id">
+        <ul id="nt-customer-list" class="dropdown-menu combobox-list" role="listbox" aria-label="Customers"></ul>
+        <div id="nt-customer-error" class="field-error"></div>
+      </div>
+      <div class="col-sm-6 field">
+        <label for="nt-email" class="form-label">Contact email</label>
+        <input id="nt-email" name="contact_email" type="email" class="form-control" autocomplete="off"
+               placeholder="name@company.example">
+        <div id="nt-contact_email-error" class="field-error"></div>
+      </div>
+    </div>
+    <div class="row g-3">
+      <div class="col-sm-6 field">
+        <label for="nt-priority" class="form-label">Priority</label>
+        <select id="nt-priority" name="priority" class="form-select">
+          {% for p in T.PRIORITIES|reverse %}<option value="{{ p }}"{% if p == 'normal' %} selected{% endif %}>{{ p|capitalize }}</option>{% endfor %}
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <span class="form-label d-block" id="nt-files-label">Attachments</span>
+      <label class="dropzone" for="nt-files" data-dropzone>
+        <i class="bi bi-cloud-arrow-up" aria-hidden="true"></i>
+        <span><strong>Drop files here</strong> or <span class="text-primary">browse</span></span>
+        <span class="small text-body-secondary">Several files allowed, 5 MB max each</span>
+      </label>
+      <input id="nt-files" type="file" name="files" multiple class="visually-hidden" aria-labelledby="nt-files-label">
+      <ul id="nt-file-list" class="file-list"></ul>
+      <div id="nt-files-error" class="field-error"></div>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+    <button type="submit" class="btn btn-primary">
+      <span class="spinner-border spinner-border-sm htmx-indicator-inline" aria-hidden="true"></span> Create ticket
+    </button>
+  </div>
+</form>

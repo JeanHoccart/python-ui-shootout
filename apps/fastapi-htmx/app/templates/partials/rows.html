@@ -1,0 +1,39 @@
+{% from "macros.html" import status_pill, priority_pill, assignee, when %}
+{% for t in result.rows %}
+<tr role="row" data-id="{{ t.id }}"{% if open_id and open_id|string == t.id|string %} class="is-open"{% endif %}>
+  <td role="cell" class="col-check">
+    <input class="form-check-input" type="checkbox" name="ids" value="{{ t.id }}"
+           aria-label="Select ticket #{{ t.id }}"{% if t.id in selected %} checked{% endif %}>
+  </td>
+  <td role="cell" class="col-id"><span class="ticket-id">#{{ t.id }}</span></td>
+  <td role="cell" class="col-subject">
+    <a class="subject-link" href="{{ with_ticket(lq.url(), t.id) }}"
+       hx-get="/tickets/{{ t.id }}/panel" hx-target="#panel-slot">{{ t.subject|highlight(lq.q) }}</a>
+  </td>
+  <td role="cell" class="col-customer"><span class="text-truncate">{{ t.customer|highlight(lq.q) }}</span></td>
+  <td role="cell" class="col-status">{{ status_pill(t.status) }}</td>
+  <td role="cell" class="col-priority">{{ priority_pill(t.priority) }}</td>
+  <td role="cell" class="col-assignee">{{ assignee(t.assignee, t.assignee_id or 0) }}</td>
+  <td role="cell" class="col-updated">{{ when(t.updated_at, now) }}</td>
+</tr>
+{% endfor %}
+{% set loaded = offset + result.rows|length %}
+{% if loaded < result.total %}
+<tr role="row" class="sentinel" hx-get="/tickets/rows?{{ lq.qs(offset=loaded) }}"
+    hx-trigger="intersect once" hx-swap="outerHTML">
+  <td role="cell" colspan="8"><span class="spinner-border spinner-border-sm" aria-hidden="true"></span> Loading more tickets…</td>
+</tr>
+{% elif result.total == 0 and offset == 0 %}
+<tr role="row" class="empty-row">
+  <td role="cell" colspan="8">
+    <div class="empty-state">
+      <span class="empty-icon" aria-hidden="true"><i class="bi bi-search"></i></span>
+      <p class="empty-title">No tickets match these filters</p>
+      <p class="text-body-secondary">Try a shorter search or fewer filters.</p>
+      <a class="btn btn-outline-primary btn-sm" href="{{ T.ListQuery(view=lq.view).url() }}">Clear filters</a>
+    </div>
+  </td>
+</tr>
+{% elif loaded > T.PAGE_SIZE %}
+<tr role="row" class="end-row"><td role="cell" colspan="8">That's all {{ plural(result.total, 'ticket') }}.</td></tr>
+{% endif %}

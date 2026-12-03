@@ -1,0 +1,6 @@
+Repository: <this repository> (your working directory). Read BUILD-BRIEF.md first and follow it exactly; then SPEC.md. You run unattended overnight: nobody will answer questions, so make reasonable decisions, document them, and keep going until the work is done. When finished, also write your final report to apps/fastapi-react/REPORT.md.
+
+A previous builder already started this implementation in apps/fastapi-react (code exists, possibly half-finished). Review the current state first, keep what is good, fix what is not, and continue until the suite passes and the screenshots look right.
+
+Your implementation: folder apps/fastapi-react, the "no Python UI framework" reference: **FastAPI 0.159.0 + uvicorn 0.54.0** JSON API with a **React 19.3.1 + react-router 8.5.0 + Vite 8.3.5 + TypeScript** SPA, port **8608**. Node 22 for build.sh only (npm ci, vite build); at runtime FastAPI serves the built files and the API on one port, no Node process. Build it as a typical 2026 team would: a mainstream component library (Mantine, MUI or shadcn/ui + Radix + Tailwind), TanStack Query, a chart library (e.g. Recharts), dnd-kit; pin everything (package-lock.json) and say why. Live updates via SSE or WebSocket. Signed HttpOnly cookie sessions. Report the built JS/CSS size in the README.
+

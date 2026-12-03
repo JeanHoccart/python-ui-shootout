@@ -1,0 +1,21 @@
+[project]
+name = "helpdesk-fastapi-react"
+version = "0.1.0"
+description = "Helpdesk reference app: FastAPI JSON API + React single-page app"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi==0.159.0",
+    "itsdangerous==2.2.0",
+    "python-multipart==0.0.32",
+    "uvicorn==0.54.0",
+]
+
+[dependency-groups]
+dev = [
+    "httpx2==2.16.0",
+    "pytest==9.1.1",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

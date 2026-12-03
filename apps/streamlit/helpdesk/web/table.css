@@ -1,0 +1,54 @@
+.scroller {
+  container-type: inline-size;
+  max-height: max(420px, calc(100vh - 300px));
+  overflow: auto;
+  border: 1px solid var(--st-dataframe-border-color);
+  border-radius: var(--st-base-radius);
+  background: var(--st-background-color);
+}
+table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+th, td {
+  height: 40px; padding: 0 10px; text-align: left; vertical-align: middle;
+  border-bottom: 1px solid var(--st-dataframe-border-color);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+thead th {
+  position: sticky; top: 0; z-index: 1; height: 36px;
+  background: var(--st-dataframe-header-background-color);
+  color: var(--st-gray-text-color); font-size: 12px; font-weight: 600;
+}
+tbody tr:hover td { background: var(--st-secondary-background-color); }
+tbody tr.selected td { background: var(--st-blue-background-color); }
+tbody tr:last-child td { border-bottom: 0; }
+.c-check { width: 40px; padding: 0 0 0 12px; }
+.c-id { width: 76px; }
+.c-customer { width: 160px; }
+.c-status { width: 112px; }
+.c-priority { width: 100px; }
+.c-assignee { width: 168px; }
+.c-updated { width: 104px; }
+td.c-id { color: var(--st-gray-text-color); }
+td.c-subject a { font-weight: 600; }
+input[type=checkbox] { display: block; width: 16px; height: 16px; margin: 0; accent-color: var(--st-primary-color); cursor: pointer; }
+.foot { padding: 10px; text-align: center; color: var(--st-gray-text-color); font-size: 13px; }
+.foot:empty { display: none; }
+.spinner {
+  display: inline-block; width: 12px; height: 12px; margin-right: 8px; vertical-align: -1px;
+  border: 2px solid var(--st-border-color); border-top-color: var(--st-primary-color);
+  border-radius: 50%; animation: spin .8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+/* Narrow containers: keep ID, subject, status; the panel shows the rest. */
+@container (max-width: 900px) {
+  .c-updated { display: none; }
+  .c-customer { width: 130px; }
+  .c-assignee { width: 52px; }
+  td.c-assignee .who span:last-child { display: none; }
+}
+@container (max-width: 640px) {
+  .c-customer, .c-priority, .c-assignee { display: none; }
+  .c-check { width: 34px; padding-left: 10px; }
+  .c-id { width: 62px; padding: 0 6px; }
+  .c-status { width: 98px; padding: 0 8px; }
+  th, td { padding: 0 6px; }
+}

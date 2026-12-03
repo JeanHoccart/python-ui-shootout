@@ -1,0 +1,86 @@
+{% extends "shell.html" %}
+{% block title %}{{ T.VIEWS[lq.view][0] }}{% endblock %}
+{% block search_form_attrs %}hx-on:submit="event.preventDefault()"{% endblock %}
+{% block search_attrs %}hx-get="/tickets" hx-trigger="input changed delay:250ms, search" hx-include="#filters"
+       hx-target="#rows" hx-swap="innerHTML scroll:#list-scroll:top" hx-sync="#filters:replace"
+       hx-indicator="#list-loading"{% endblock %}
+{% block main %}
+<div class="list-page">
+  <div class="page-head">
+    <div class="page-heading">
+      <h1 class="page-title"><i class="bi bi-{{ T.VIEWS[lq.view][1] }}" aria-hidden="true"></i>{{ T.VIEWS[lq.view][0] }}</h1>
+      <span id="result-count" class="result-count">{{ plural(result.total, 'ticket') }}</span>
+    </div>
+    {% include "partials/export.html" %}
+  </div>
+
+  <form id="filters" class="filters" hx-get="/tickets" hx-trigger="change, submit" hx-include="#search"
+        hx-target="#rows" hx-swap="innerHTML scroll:#list-scroll:top" hx-sync="this:replace"
+        hx-indicator="#list-loading">
+    <input type="hidden" name="view" value="{{ lq.view }}">
+    {% include "partials/list_head.html" %}
+
+    {% for name, label, icon, choices in T.filter_choices(users) %}
+    <div class="dropdown">
+      <button type="button" class="btn btn-filter dropdown-toggle" data-bs-toggle="dropdown" data-bs-auto-close="outside"
+              aria-expanded="false" aria-label="{{ label }}" id="{{ name }}-button">
+        <i class="bi bi-{{ icon }}" aria-hidden="true"></i>{{ label }}
+        <span id="{{ name }}-badge" class="filter-badge">{{ lq[name]|length or '' }}</span>
+      </button>
+      <div class="dropdown-menu filter-menu" aria-labelledby="{{ name }}-button">
+        {% for text, value in choices %}
+        <label class="dropdown-item">
+          <input class="form-check-input" type="checkbox" name="{{ name }}" value="{{ value }}"{% if value in lq[name] %} checked{% endif %}>
+          {{ text }}
+        </label>
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+
+    <div class="sort">
+      <label for="sort" class="sort-label">Sort</label>
+      <select id="sort" name="sort" class="form-select form-select-sm">
+        {% for key, (label, _) in T.SORTS.items() %}
+        <option value="{{ key }}"{% if lq.sort == key %} selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+  </form>
+
+  <div id="list-loading" class="list-loading" aria-hidden="true"></div>
+  <div hidden hx-get="/tickets" hx-trigger="sse:changed" hx-target="#rows" hx-swap="morph:innerHTML"
+       hx-include="#filters, #search, #rows input[name=ids]:checked"
+       hx-vals="js:{live: 1, limit: Helpdesk.loadedRows()}" hx-sync="#filters:queue last"></div>
+
+  <div id="list-scroll" class="list-scroll">
+    <table class="table table-hover align-middle tickets-table" role="table" aria-label="Tickets">
+      <thead role="rowgroup">
+        <tr role="row">
+          <th class="col-check" role="columnheader" scope="col"><input class="form-check-input" type="checkbox" id="select-all" aria-label="Select all loaded tickets"></th>
+          <th class="col-id" role="columnheader" scope="col">ID</th>
+          <th class="col-subject" role="columnheader" scope="col">Subject</th>
+          <th class="col-customer" role="columnheader" scope="col">Customer</th>
+          <th class="col-status" role="columnheader" scope="col">Status</th>
+          <th class="col-priority" role="columnheader" scope="col">Priority</th>
+          <th class="col-assignee" role="columnheader" scope="col">Assignee</th>
+          <th class="col-updated" role="columnheader" scope="col">Updated</th>
+        </tr>
+      </thead>
+      <tbody id="rows" role="rowgroup">{% include "partials/rows.html" %}</tbody>
+    </table>
+  </div>
+
+  <div id="bulk-bar" class="bulk-bar shadow" hidden>
+    <span id="bulk-count" class="fw-semibold">0 selected</span>
+    <label for="bulk-status" class="ms-2 text-body-secondary">Set status</label>
+    <select id="bulk-status" name="set_status" class="form-select form-select-sm"
+            hx-post="/tickets/bulk" hx-trigger="change" hx-target="#rows" hx-swap="morph:innerHTML"
+            hx-include="#filters, #search, #rows input[name=ids]:checked" hx-vals="js:{limit: Helpdesk.loadedRows()}">
+      <option value="">Choose…</option>
+      {% for s in T.STATUSES %}<option value="{{ s }}">{{ s|capitalize }}</option>{% endfor %}
+    </select>
+    <button type="button" class="btn btn-sm btn-link" data-clear-selection>Clear selection</button>
+  </div>
+</div>
+{% endblock %}

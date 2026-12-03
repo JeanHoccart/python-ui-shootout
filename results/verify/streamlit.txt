@@ -1,0 +1,25 @@
+E               - cell "Open"
+E               - cell "High"
+E               - cell "Unassigned"
+E               - cell "Dec 1":
+E                 - time: Dec 1
+E             - 'row "Select ticket #8045 #8045 Password reset license expired Hugo Faure Resolved High Dave Okafor yesterday"':
+E               - 'cell "Select ticket #8045"':
+E                 - 'checkbox "Select ticket #8045"'
+E               - cell "#8045"
+E               - cell "Password reset license expired":
+E                 - link "Password reset license expired":
+E                   - /url: /tickets?ticket=8045
+E               - cell "Hugo Faure"
+E               - cell "Resolved"
+E               - cell "High"
+E               - cell "Dave Okafor"
+E               - cell "yesterday":
+E                 - time: yesterday
+E         - text: Loading more tickets…
+
+test_shell.py:61: AssertionError
+=========================== short test summary info ============================
+FAILED test_export.py::test_export_everything_with_progress[chromium] - playw...
+FAILED test_shell.py::test_theme_control_exists[chromium] - AssertionError: L...
+2 failed, 48 passed in 204.04s (0:03:24)
